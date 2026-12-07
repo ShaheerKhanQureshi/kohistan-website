@@ -1,197 +1,55 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
+import { useState } from "react"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Phone, Menu, X, MessageSquare } from "lucide-react"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { ArrowUpRight, Menu, Phone } from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import ContactModal from "@/components/contact-modal"
+
+const navigation = [
+  { name: "Home", href: "/" },
+  { name: "Our Fleet", href: "/fleet" },
+  { name: "Services", href: "/services" },
+  { name: "About Us", href: "/about" },
+  { name: "Tours", href: "/tours" },
+  { name: "Contact", href: "/contact" },
+]
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  const navigation = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Fleet", href: "/fleet" },
-    { name: "Tours", href: "/tours" },
-    { name: "Contact", href: "/contact" },
-  ]
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
   return (
-    <>
-      <header
-        className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-300",
-          isScrolled
-            ? "bg-brown-900/95 backdrop-blur-md border-b border-brown-700 shadow-lg"
-            : "bg-brown-900/90 backdrop-blur-sm border-b border-brown-700/50",
-        )}
-      >
-        <div className="container mx-auto flex h-20 items-center justify-between px-4">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center group">
-              <div className="flex items-center space-x-3">
-                <div className="h-20 w-auto flex items-center pr-4">
-                  <Image
-                    src="/images/logo-kt.png"
-                    alt="Kohistan Traders Logo"
-                    width={100}
-                    height={100}
-                    className="object-contain max-h-16"
-                    priority
-                  />
-                </div>
-
-
-                {/* <div>
-                  <span className="text-2xl font-bold text-white font-display">Kohistan</span>
-                  <span className="block text-sm text-primary-300 font-sans tracking-wider -mt-1 uppercase">
-                    Traders
-                  </span>
-                </div> */}
-              </div>
-            </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={cn(
-                  "text-sm font-medium transition-all duration-300 hover:text-primary-300 relative font-sans py-2 px-1 group",
-                  pathname === item.href ? "text-primary-400" : "text-brown-200",
-                )}
-              >
-                {item.name}
-                <span
-                  className={cn(
-                    "absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-400 rounded-full transition-all duration-300 group-hover:w-full",
-                    pathname === item.href && "w-full",
-                  )}
-                ></span>
-              </Link>
-            ))}
-          </nav>
-
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <Button
-              onClick={() => setIsContactModalOpen(true)}
-              variant="outline"
-              size="sm"
-              className="border-primary text-primary hover:bg-primary hover:text-white rounded-full font-sans transition-all duration-300 focus-ring"
-            >
-              <Phone className="h-4 w-4 mr-2" />
-              Call Now
-            </Button>
-            <Link href="https://wa.me/923003712954" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="sm"
-                className="bg-primary hover:bg-primary-600 text-white rounded-full font-sans shadow-lg hover:shadow-xl transition-all duration-300 focus-ring"
-              >
-                <MessageSquare className="h-4 w-4 mr-2" />
-                Book Now
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button - Only visible on smaller screens */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="lg:hidden">
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 focus-ring">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[320px] bg-brown-900 border-brown-700">
-              <div className="flex flex-col h-full">
-                {/* Mobile Header */}
-                <div className="flex items-center justify-between border-b border-brown-700 py-4">
-                  <div className="flex items-center space-x-2">
-                    <div className="h-8 w-8 relative">
-                      <Image
-                        src="/images/logo-kt.png"
-                        alt="Kohistan Traders Logo"
-                        width={32}
-                        height={32}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <span className="text-lg font-bold text-white font-display">Kohistan Traders</span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setIsOpen(false)}
-                    className="text-white hover:bg-white/10"
-                  >
-                    <X className="h-6 w-6" />
-                    <span className="sr-only">Close</span>
-                  </Button>
-                </div>
-
-                {/* Mobile Navigation */}
-                <nav className="flex flex-col space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={cn(
-                        "px-4 py-3 text-lg font-medium transition-all duration-300 hover:text-primary-300 hover:bg-white/5 rounded-lg font-sans",
-                        pathname === item.href ? "text-primary-400 bg-white/10" : "text-brown-200",
-                      )}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </nav>
-
-                {/* Mobile Actions */}
-                <div className="mt-auto space-y-4 border-t border-brown-700 py-6">
-                  <Button
-                    onClick={() => {
-                      setIsOpen(false)
-                      setIsContactModalOpen(true)
-                    }}
-                    variant="outline"
-                    className="w-full border-primary text-primary hover:bg-primary hover:text-white rounded-full font-sans"
-                  >
-                    <Phone className="h-4 w-4 mr-2" /> Call Now
-                  </Button>
-                  <Link href="https://wa.me/923003712954" target="_blank" rel="noopener noreferrer" className="w-full">
-                    <Button className="w-full bg-primary hover:bg-primary-600 text-white rounded-full font-sans">
-                      <MessageSquare className="h-4 w-4 mr-2" />
-                      Book Now
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+      <div className="container flex h-20 items-center justify-between gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Kohistan Traders home">
+          <Image src="/images/logo-kt.png" alt="" width={68} height={60} className="h-14 w-auto object-contain" priority />
+          <span className="hidden text-sm font-bold uppercase tracking-[0.16em] text-foreground sm:block">Kohistan <span className="block text-xs font-medium tracking-[0.22em] text-muted-foreground">Traders</span></span>
+        </Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+          {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={cn("text-sm font-medium transition-colors hover:text-primary", pathname === item.href ? "text-primary" : "text-foreground/80")}>{item.name}</Link>)}
+        </nav>
+        <div className="hidden items-center gap-3 lg:flex">
+          <a href="tel:+923003712954" className="flex items-center gap-2 text-sm font-medium text-foreground"><Phone className="size-4 text-primary" /> Call Now</a>
+          <a href="https://wa.me/923003712954" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">Book on WhatsApp <ArrowUpRight className="size-4" /></a>
         </div>
-      </header>
-
-      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
-    </>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild><Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation"><Menu className="size-6" /></Button></SheetTrigger>
+          <SheetContent side="right" className="w-[min(20rem,90vw)] border-border bg-background text-foreground">
+            <SheetTitle className="text-left">Kohistan Traders</SheetTitle>
+            <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-2">
+              {navigation.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={pathname === item.href ? "page" : undefined} className={cn("rounded-lg px-3 py-3 text-base font-medium hover:bg-secondary", pathname === item.href && "text-primary")}>{item.name}</Link>)}
+            </nav>
+            <div className="mt-8 flex flex-col gap-3">
+              <a href="tel:+923003712954" className="btn-secondary text-center">Call Now</a>
+              <a href="https://wa.me/923003712954" target="_blank" rel="noopener noreferrer" className="btn-primary text-center">Book on WhatsApp</a>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
   )
 }

@@ -25,8 +25,8 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
+    const message = `Hello Kohistan Traders,\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\n${formData.message}`
+    window.open(`https://wa.me/923003712954?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -76,6 +76,7 @@ export default function ContactPage() {
             <Card className="border-0 shadow-xl">
               <CardContent className="p-6">
                 <h3 className="heading-sm mb-6 text-brown-900">Send us a Message</h3>
+                <p className="mb-4 text-sm text-muted-foreground">Your message will open in WhatsApp for you to review and send.</p>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <Label htmlFor="name">Full Name</Label>
@@ -131,7 +132,7 @@ export default function ContactPage() {
                   </div>
 
                   <Button type="submit" className="w-full btn-primary">
-                    Send Message
+                    Continue to WhatsApp
                   </Button>
                 </form>
               </CardContent>
@@ -161,9 +162,9 @@ export default function ContactPage() {
                   </div>
                   <h3 className="heading-sm mb-2 text-brown-900">Our Locations</h3>
                   <div className="space-y-2 text-brown-600">
-                    <p>📍 Karachi Office</p>
-                    <p>📍 Lahore Office</p>
-                    <p>📍 Islamabad Office</p>
+                    <p>Karachi Office</p>
+                    <p>Lahore Office</p>
+                    <p>Islamabad Office</p>
                   </div>
                   <p className="mt-2 text-sm text-brown-500">Serving all three major cities</p>
                 </CardContent>
@@ -328,11 +329,9 @@ export default function ContactPage() {
             <p className="body-lg max-w-3xl mx-auto text-brown-600">Find us in Karachi, Lahore, and Islamabad.</p>
           </div>
 
-          <div className="h-96 w-full bg-brown-200 rounded-2xl shadow-xl">
-            {/* Replace with actual Google Maps embed */}
-            <div className="flex h-full w-full items-center justify-center">
-              <p className="text-brown-600">Google Maps will be embedded here</p>
-            </div>
+          <div className="rounded-2xl border border-border bg-card p-8 text-center">
+            <p className="text-muted-foreground">Contact our team for location details and availability in your city.</p>
+            <a href="https://wa.me/923003712954" target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 inline-block">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
