@@ -55,7 +55,7 @@ export default function ContactPage() {
         <div className="container relative z-10 mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="heading-xl mb-6 text-white">Contact Us</h1>
-            <p className="body-lg text-brown-200">24/7 Car Rental Booking Support - We're here to help!</p>
+            <p className="body-lg text-brown-200">24/7 Car Rental Booking Support - We&apos;re here to help!</p>
           </div>
         </div>
       </section>
@@ -151,7 +151,7 @@ export default function ContactPage() {
                       shaheerkq@gmail.com
                     </Link>
                   </p>
-                  <p className="mt-2 text-sm text-brown-500">We'll respond within 24 hours</p>
+                  <p className="mt-2 text-sm text-brown-500">We&apos;ll respond within 24 hours</p>
                 </CardContent>
               </Card>
 

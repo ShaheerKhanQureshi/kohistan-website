@@ -34,7 +34,7 @@ export default function ToursPage() {
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="heading-xl mb-6 text-white">Northern Areas Tour Packages</h1>
             <p className="body-lg text-brown-200">
-              Discover Pakistan's breathtaking northern beauty with our guided tour packages
+              Discover Pakistan&apos;s breathtaking northern beauty with our guided tour packages
             </p>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function ToursPage() {
           <div className="mb-16">
             <h2 className="heading-lg mb-6 text-brown-900">Popular Tour Destinations</h2>
             <p className="body-lg max-w-3xl text-brown-600">
-              Explore the most stunning destinations in Pakistan's northern regions with our carefully crafted tour
+              Explore the most stunning destinations in Pakistan&apos;s northern regions with our carefully crafted tour
               packages.
             </p>
           </div>
@@ -203,7 +203,7 @@ export default function ToursPage() {
                   </span>
                 </div>
                 <p className="mb-4 body-sm text-brown-600">
-                  Known as the "Switzerland of Pakistan" with its green meadows, rivers, and historical sites.
+                  Known as the &quot;Switzerland of Pakistan&quot; with its green meadows, rivers, and historical sites.
                 </p>
                 <ul className="mb-6 space-y-2 text-sm text-brown-600">
                   <li className="flex items-center">
@@ -593,7 +593,7 @@ export default function ToursPage() {
       <section className="bg-brown-50 py-20">
         <div className="container mx-auto px-4">
           <div className="mb-12">
-            <h2 className="heading-lg mb-6 text-brown-900">What's Included in Our Tour Packages</h2>
+            <h2 className="heading-lg mb-6 text-brown-900">What&apos;s Included in Our Tour Packages</h2>
             <p className="body-lg max-w-3xl text-brown-600">
               We provide comprehensive tour packages to ensure you have a comfortable and memorable experience.
             </p>
