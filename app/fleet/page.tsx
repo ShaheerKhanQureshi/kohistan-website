@@ -2,7 +2,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import FleetTabs from "@/components/fleet-tabs"
 import { MessageSquare } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -42,7 +43,7 @@ export default function FleetPage() {
       {/* Fleet Categories */}
       <section className="bg-white py-20">
         <div className="container mx-auto px-4">
-          <Tabs defaultValue="economy" className="w-full">
+          <FleetTabs className="w-full">
             <div className="mb-8 overflow-x-auto">
               <TabsList className="inline-flex h-auto w-auto justify-start gap-2 bg-transparent p-0">
                 <TabsTrigger
@@ -330,7 +331,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Suzuki%20Cultus"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Kia%20Picanto"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -423,7 +424,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Yaris"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Changan%20Alsvin"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -582,7 +583,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Corolla"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Honda%20BRV"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -632,7 +633,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Corolla"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Kia%20Sportage"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -682,7 +683,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Honda%20Civic"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Suzuki%20APV"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -845,7 +846,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Revo"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Fortuner"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -1267,7 +1268,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Voxy"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Nissan%20Serena"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -1317,7 +1318,7 @@ export default function FleetPage() {
                       </li>
                     </ul>
                     <Link
-                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Toyota%20Voxy"
+                      href="https://wa.me/923003712954?text=I'm%20interested%20in%20renting%20a%20Kia%20Carnival"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -1329,7 +1330,7 @@ export default function FleetPage() {
                 </Card>
               </div>
             </TabsContent>
-          </Tabs>
+          </FleetTabs>
         </div>
       </section>
 
