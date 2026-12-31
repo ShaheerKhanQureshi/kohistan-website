@@ -4,67 +4,240 @@
 
 @layer base {
   :root {
-    --background: 222 38% 5%;
-    --foreground: 0 0% 100%;
-    --card: 221 39% 11%;
-    --card-foreground: 0 0% 100%;
-    --popover: 221 39% 11%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 197 100% 50%;
-    --primary-foreground: 222 38% 5%;
-    --secondary: 221 39% 11%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 221 39% 11%;
-    --muted-foreground: 218 11% 65%;
-    --accent: 221 39% 11%;
-    --accent-foreground: 0 0% 100%;
+    --background: 210 28% 4.5%;
+    --foreground: 40 20% 95%;
+    --card: 210 22% 8%;
+    --card-foreground: 40 20% 95%;
+    --popover: 210 24% 7%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 38 66% 59%;
+    --primary-foreground: 210 35% 6%;
+    --secondary: 210 18% 11%;
+    --secondary-foreground: 40 20% 95%;
+    --muted: 210 16% 12%;
+    --muted-foreground: 210 11% 64%;
+    --accent: 210 16% 14%;
+    --accent-foreground: 40 20% 95%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 218 22% 22%;
-    --input: 218 22% 22%;
-    --ring: 197 100% 50%;
-    --radius: 1rem;
+    --border: 210 14% 17%;
+    --input: 210 14% 20%;
+    --ring: 38 66% 59%;
+    --radius: 0.75rem;
     --font-display: var(--font-sans);
   }
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground font-sans; }
-  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  html[lang="ur"] body {
+    font-family: var(--font-urdu), var(--font-sans), serif;
+    line-height: 2;
+  }
+
+  html[lang="ur"] h1,
+  html[lang="ur"] h2,
+  html[lang="ur"] h3,
+  html[lang="ur"] h4,
+  html[lang="ur"] .font-display {
+    font-family: var(--font-urdu), serif;
+    letter-spacing: 0;
+    line-height: 1.85;
+  }
+
+  html[lang="ur"] .eyebrow,
+  html[lang="ur"] .tracking-wide,
+  html[lang="ur"] .tracking-widest,
+  html[lang="ur"] .tracking-\[0\.2em\],
+  html[lang="ur"] .tracking-\[0\.24em\] {
+    letter-spacing: 0;
+  }
+
+  /* Nastaliq needs more vertical room and a smaller display scale than Latin type. */
+  html[lang="ur"] h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.15rem);
+    line-height: 1.75;
+  }
+  html[lang="ur"] .section-title {
+    font-size: clamp(1.55rem, 3.7vw, 2.35rem);
+    line-height: 1.85;
+  }
+  html[lang="ur"] .display-xl {
+    font-size: clamp(1.9rem, 4.6vw, 3.15rem);
+    line-height: 1.75;
+  }
+  html[lang="ur"] .eyebrow {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  html[lang="ur"] .btn-primary,
+  html[lang="ur"] .btn-secondary {
+    font-size: 0.95rem;
+  }
+  html[lang="ur"] .label {
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(210 14% 22%);
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
 }
 
 @layer components {
-  .heading-xl { @apply text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl; line-height: 1.1; }
-  .heading-lg { @apply text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl; line-height: 1.15; }
-  .heading-md { @apply text-2xl font-semibold md:text-3xl; }
-  .heading-sm { @apply text-xl font-semibold md:text-2xl; }
-  .heading-xs { @apply text-lg font-semibold; }
-  .body-lg { @apply text-base leading-relaxed md:text-lg; }
-  .body-md { @apply text-base leading-relaxed; }
-  .body-sm { @apply text-sm leading-relaxed md:text-base; }
-  .section-title { @apply text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl; line-height: 1.15; }
-  .eyebrow { @apply flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-primary; }
-  .btn-primary { @apply rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-300; }
-  .btn-secondary { @apply rounded-lg border border-foreground/30 bg-background/40 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary; }
-  .btn-ghost { @apply rounded-lg px-4 py-2 font-medium text-primary hover:bg-primary/10; }
-  .card-hover { @apply transition-transform duration-300 hover:-translate-y-1; }
-  .card-premium { @apply rounded-2xl border border-border bg-card; }
-  .gradient-overlay { @apply absolute inset-0; background: linear-gradient(to top, rgba(8,11,18,.8), transparent 70%); }
-  .hero-overlay { @apply absolute inset-0; background: linear-gradient(90deg, rgba(8,11,18,.9), rgba(8,11,18,.45)); }
-  .focus-ring { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary; }
-  .interactive { @apply cursor-pointer; }
+  .eyebrow {
+    @apply flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-7 bg-primary;
+  }
+  html[dir="rtl"] .eyebrow::before {
+    transform: scaleX(-1);
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-[3.25rem];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition duration-300 hover:bg-primary-300 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-transparent px-6 py-3 text-sm font-semibold text-foreground transition duration-300 hover:border-primary hover:text-primary active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-border bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none focus:ring-0 disabled:opacity-60;
+  }
+
+  .surface {
+    @apply rounded-xl border border-border bg-card;
+  }
+
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  .hairline {
+    @apply border-t border-foreground/10;
+  }
+
+  .prose-tight p {
+    @apply leading-relaxed text-muted-foreground;
+  }
 }
 
-.home-hero-overlay { background: linear-gradient(90deg, rgba(8,11,18,.98) 0%, rgba(8,11,18,.85) 35%, rgba(8,11,18,.18) 78%), linear-gradient(0deg, #080b12 0%, transparent 26%); }
-.btn-primary { color: hsl(var(--primary-foreground)); }
-.fleet-preview { transition: transform .25s ease, border-color .25s ease; }
-.fleet-preview:hover { transform: translateY(-4px); border-color: hsl(var(--primary)); }
-/* Existing pages share these legacy color utilities; map them to the new dark theme. */
-section.bg-white, div.bg-brown-50 { background-color: hsl(var(--background)); }
-section.bg-brown-50 { background-color: hsl(var(--secondary)); }
-.text-brown-900, .text-brown-800 { color: hsl(var(--foreground)); }
-.text-brown-700, .text-brown-600, .text-brown-500 { color: hsl(var(--muted-foreground)); }
-.bg-brown-50, .bg-brown-100 { background-color: hsl(var(--secondary)); }
-.border-brown-200 { border-color: hsl(var(--border)); }
-.bg-white:not(section) { background-color: hsl(var(--card)); color: hsl(var(--foreground)); }
-[data-state="active"][role="tab"] { background-color: hsl(var(--primary) / .15); color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  html[dir="rtl"] .flip-x {
+    transform: scaleX(-1);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+.hero-media {
+  animation: slow-zoom 22s ease-out both;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Signatures of the old dark theme kept so untouched legacy cards stay legible. */
+section.bg-white,
+div.bg-brown-50,
+.bg-brown-50,
+.bg-brown-100 {
+  background-color: hsl(var(--background));
+}
+section.bg-brown-50 {
+  background-color: hsl(var(--secondary));
+}
+.text-brown-900,
+.text-brown-800 {
+  color: hsl(var(--foreground));
+}
+.text-brown-700,
+.text-brown-600,
+.text-brown-500 {
+  color: hsl(var(--muted-foreground));
+}
+.border-brown-200 {
+  border-color: hsl(var(--border));
+}
+.bg-white:not(section) {
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-media {
+    animation: none;
+  }
+}
