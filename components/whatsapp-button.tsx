@@ -1,6 +1,22 @@
+"use client"
+
 import Link from "next/link"
 import { MessageCircle } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
+import { whatsappUrl } from "@/lib/site"
 
 export default function WhatsAppButton() {
-  return <Link href="https://wa.me/923003712954?text=Hello!%20I%27d%20like%20to%20book%20a%20car%20rental%20with%20Kohistan%20Traders." target="_blank" rel="noopener noreferrer" className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-105" aria-label="Contact us on WhatsApp"><MessageCircle className="size-6" /></Link>
+  const { t } = useI18n()
+  return (
+    <Link
+      href={whatsappUrl(t("common.whatsappPrefill"))}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t("common.whatsapp")}
+      title={t("common.whatsapp")}
+      className="fixed bottom-[5.75rem] right-[1.7rem] z-40 flex size-11 items-center justify-center rounded-full border border-border bg-card text-primary shadow-lg transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+    >
+      <MessageCircle className="size-5" />
+    </Link>
+  )
 }
